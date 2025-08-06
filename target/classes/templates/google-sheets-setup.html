@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de Google Sheets - Sistema de Gestión de Contratos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .setup-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .step {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #0d6efd;
+        }
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background-color: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <h1>Configuración de Google Sheets API</h1>
+        <p>Para integrar el Sistema de Gestión de Contratos con Google Sheets, necesitas configurar las credenciales de la API de Google. Sigue estos pasos:</p>
+        
+        <div class="step">
+            <h3><span class="step-number">1</span> Crear un proyecto en Google Cloud Platform</h3>
+            <ol>
+                <li>Accede a <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a></li>
+                <li>Inicia sesión con tu cuenta de Google</li>
+                <li>Crea un nuevo proyecto o selecciona uno existente desde el menú desplegable en la parte superior</li>
+                <li>Asigna un nombre descriptivo al proyecto, como "Sistema Gestión Contratos"</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">2</span> Habilitar la API de Google Sheets</h3>
+            <ol>
+                <li>En el menú lateral, navega a "APIs y servicios" > "Biblioteca"</li>
+                <li>En el buscador, escribe "Google Sheets API"</li>
+                <li>Selecciona "Google Sheets API" de los resultados</li>
+                <li>Haz clic en el botón "Habilitar"</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">3</span> Crear credenciales</h3>
+            <ol>
+                <li>En el menú lateral, navega a "APIs y servicios" > "Credenciales"</li>
+                <li>Haz clic en "Crear credenciales" y selecciona "ID de cliente OAuth"</li>
+                <li>Si es la primera vez, configura la pantalla de consentimiento OAuth:
+                    <ul>
+                        <li>Selecciona "Externo" como tipo de usuario</li>
+                        <li>Completa la información requerida (nombre de la aplicación, correo electrónico, etc.)</li>
+                        <li>En los ámbitos, añade el ámbito para Google Sheets API</li>
+                        <li>Completa la información de contacto y haz clic en "Guardar y continuar"</li>
+                    </ul>
+                </li>
+                <li>Para el tipo de aplicación, selecciona "Aplicación de escritorio"</li>
+                <li>Asigna un nombre a tu cliente OAuth (por ejemplo, "Contratos App")</li>
+                <li>Haz clic en "Crear"</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">4</span> Descargar el archivo de credenciales</h3>
+            <ol>
+                <li>Después de crear las credenciales, se te mostrará una ventana con el ID de cliente y el secreto</li>
+                <li>Haz clic en el botón de descarga (icono de descarga) para obtener el archivo JSON</li>
+                <li>Guarda este archivo en tu computadora</li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">5</span> Configurar la aplicación</h3>
+            <ol>
+                <li>Renombra el archivo descargado como <code>credentials.json</code></li>
+                <li>Crea la carpeta <code>credentials</code> dentro de <code>src/main/resources/</code> si no existe</li>
+                <li>Coloca el archivo <code>credentials.json</code> en la carpeta <code>src/main/resources/credentials/</code></li>
+                <li>Reinicia la aplicación</li>
+            </ol>
+            <div class="code-block">
+                Estructura de directorios:
+                src/
+                └── main/
+                    └── resources/
+                        └── credentials/
+                            └── credentials.json
+            </div>
+        </div>
+        
+        <div class="note">
+            <h4>Notas importantes:</h4>
+            <ul>
+                <li><strong>No compartas ni subas el archivo credentials.json a repositorios públicos</strong></li>
+                <li>La primera vez que ejecutes la aplicación, se abrirá una ventana del navegador solicitando autorización</li>
+                <li>Se creará un directorio <code>tokens</code> en la raíz del proyecto para almacenar los tokens de acceso</li>
+                <li>El ID de la hoja de cálculo ya está configurado en <code>application.yml</code> con el valor: <code>1desPjj-ww0JfbixweTxSL9QL0B8QO2ZZTETcPns4h04</code></li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">6</span> Verificar la integración</h3>
+            <ol>
+                <li>Inicia la aplicación</li>
+                <li>Accede a <a href="/api/sheets/contracts/status" target="_blank">/api/sheets/contracts/status</a> para verificar la conexión</li>
+                <li>Si todo está configurado correctamente, verás el mensaje: "Conexión con Google Sheets establecida correctamente"</li>
+                <li>Para ver los datos de contratos, accede a <a href="/api/sheets/contracts" target="_blank">/api/sheets/contracts</a></li>
+            </ol>
+        </div>
+        
+        <div class="step">
+            <h3>Estructura esperada de la hoja de cálculo</h3>
+            <p>La aplicación espera que la hoja de cálculo tenga una hoja llamada "Contratos" con las siguientes columnas:</p>
+            <div class="code-block">
+                A: ID
+                B: Número de Contrato
+                C: Nombre
+                D: Proveedor
+                E: Fecha Inicio (formato: dd/mm/yyyy)
+                F: Fecha Fin (formato: dd/mm/yyyy)
+                G: Presupuesto Total
+                H: Presupuesto Ejecutado
+                I: Estado
+                J: Porcentaje Ejecución
+                K: Descripción
+                L: Categoría
+            </div>
+        </div>
+        
+        <p><a href="/">Volver al Dashboard</a></p>
+    </div>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

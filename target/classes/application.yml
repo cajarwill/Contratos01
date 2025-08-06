@@ -1,0 +1,41 @@
+# Configuración general de la aplicación
+spring:
+  application:
+    name: sistema-gestion-contratos
+  profiles:
+    active: local
+
+# Configuración para el perfil local (desarrollo)
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+
+server:
+  port: 8080
+
+# Configuración para el perfil demo
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+
+server:
+  port: 8081
+
+# Configuración para la integración con Google Drive (para fases futuras)
+google-drive:
+  credentials-file: classpath:credentials/google-drive-credentials.json
+  contract-file-id: # ID del archivo Excel en Google Drive (se configurará en fases posteriores)
+
+# Configuración para la integración con Google Sheets
+google:
+  sheets:
+    id: 1desPjj-ww0JfbixweTxSL9QL0B8QO2ZZTETcPns4h04
+
+# Configuración para alertas (para fases futuras)
+alertas:
+  dias-vencimiento: 30  # Días antes del vencimiento para generar alertas
+  porcentaje-presupuesto-bajo: 20  # Porcentaje del presupuesto restante para generar alertas
