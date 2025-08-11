@@ -14,8 +14,11 @@ import java.util.List;
 /**
  * Controlador para acceder a los datos de contratos desde Google Sheets.
  */
+import org.springframework.web.bind.annotation.CrossOrigin;
+
 @RestController
 @RequestMapping("/api/sheets/contracts")
+@CrossOrigin
 public class GoogleSheetsContractController {
 
     private final GoogleSheetsContractService googleSheetsContractService;

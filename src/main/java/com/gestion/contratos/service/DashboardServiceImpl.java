@@ -22,13 +22,42 @@ import java.util.stream.Collectors;
 public class DashboardServiceImpl implements DashboardService {
 
     private final ContractRepository contractRepository;
+    private final GoogleSheetsContractService googleSheetsContractService;
     
     // Días para considerar un contrato próximo a vencer
     private static final int DIAS_PROXIMOS_VENCIMIENTO = 30;
 
     @Override
     public DashboardStatsDTO getDashboardStats() {
-        List<ContractDTO> allContracts = contractRepository.findAll();
+        // Intentar obtener contratos reales desde la hoja INDICE
+        List<ContractDTO> allContracts;
+        boolean usingRealGoogleSheetsData = false;
+        
+        try {
+            // Intentar obtener contratos enriquecidos desde CONTRATOS 2025 (INDICE + hojas individuales)
+            if (googleSheetsContractService.isAvailable()) {
+                allContracts = googleSheetsContractService.getRealContractsFromContratos2025();
+                usingRealGoogleSheetsData = true;
+                System.out.println("Dashboard usando contratos ENRIQUECIDOS desde CONTRATOS 2025 (" + allContracts.size() + " contratos)");
+            } else {
+                // Fallback a datos en memoria
+                allContracts = contractRepository.findAll();
+                System.out.println("Dashboard usando datos en memoria (Google Sheets no disponible)");
+            }
+        } catch (Exception e) {
+            // Fallback a datos básicos de INDICE
+            System.err.println("Error al obtener contratos enriquecidos, intentando datos básicos de INDICE: " + e.getMessage());
+            try {
+                allContracts = googleSheetsContractService.getRealContractsFromIndice();
+                usingRealGoogleSheetsData = true;
+                System.out.println("Dashboard usando contratos BÁSICOS desde INDICE (" + allContracts.size() + " contratos)");
+            } catch (Exception e2) {
+                // En caso de error total, usar datos en memoria como fallback final
+                System.err.println("Error al obtener contratos de INDICE para Dashboard: " + e2.getMessage());
+                allContracts = contractRepository.findAll();
+                System.out.println("Dashboard usando datos en memoria (fallback final por error)");
+            }
+        }
         
         // Filtrar contratos por estado
         List<ContractDTO> contratosActivos = allContracts.stream()

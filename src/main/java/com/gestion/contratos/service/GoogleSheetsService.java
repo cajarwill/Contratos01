@@ -2,6 +2,8 @@ package com.gestion.contratos.service;
 
 import com.google.api.services.sheets.v4.Sheets;
 import com.google.api.services.sheets.v4.model.ValueRange;
+import com.google.api.services.sheets.v4.model.Spreadsheet;
+import com.google.api.services.sheets.v4.model.Sheet;
 import com.gestion.contratos.config.GoogleSheetsConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -71,5 +73,27 @@ public class GoogleSheetsService {
      */
     public String getSpreadsheetId() {
         return spreadsheetId;
+    }
+
+    /**
+     * Gets the list of sheet names in the spreadsheet.
+     *
+     * @return List of sheet names
+     * @throws IOException If the API request fails
+     * @throws IllegalStateException If the Google Sheets service is not available
+     */
+    public List<String> getSheetNames() throws IOException, IllegalStateException {
+        if (!isAvailable()) {
+            throw new IllegalStateException("Google Sheets service is not available. Please configure credentials.json first.");
+        }
+        
+        Spreadsheet spreadsheet = sheetsService.spreadsheets()
+                .get(spreadsheetId)
+                .execute();
+        
+        return spreadsheet.getSheets().stream()
+                .map(Sheet::getProperties)
+                .map(properties -> properties.getTitle())
+                .collect(java.util.stream.Collectors.toList());
     }
 }

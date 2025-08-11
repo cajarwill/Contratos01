@@ -2,6 +2,7 @@ package com.gestion.contratos.controller;
 
 import com.gestion.contratos.dto.ContractDTO;
 import com.gestion.contratos.service.ContractService;
+import com.gestion.contratos.service.GoogleSheetsContractService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,14 +20,29 @@ import java.util.List;
 public class ContractController {
 
     private final ContractService contractService;
+    private final GoogleSheetsContractService googleSheetsContractService;
 
     /**
-     * Obtiene todos los contratos
-     * @return Lista de contratos
+     * Obtiene todos los contratos combinando datos de INDICE con hojas individuales de CONTRATOS 2025
+     * @return Lista de contratos enriquecidos desde CONTRATOS 2025
      */
     @GetMapping
     public ResponseEntity<List<ContractDTO>> getAllContracts() {
-        return ResponseEntity.ok(contractService.getAllContracts());
+        try {
+            List<ContractDTO> realContracts = googleSheetsContractService.getRealContractsFromContratos2025();
+            return ResponseEntity.ok(realContracts);
+        } catch (Exception e) {
+            // Fallback to basic contracts from INDICE only if full integration fails
+            System.err.println("Error getting enriched contracts from CONTRATOS 2025, trying basic INDICE data: " + e.getMessage());
+            try {
+                List<ContractDTO> basicContracts = googleSheetsContractService.getRealContractsFromIndice();
+                return ResponseEntity.ok(basicContracts);
+            } catch (Exception e2) {
+                // Final fallback to in-memory contracts
+                System.err.println("Error getting basic contracts from INDICE, using in-memory fallback: " + e2.getMessage());
+                return ResponseEntity.ok(contractService.getAllContracts());
+            }
+        }
     }
 
     /**

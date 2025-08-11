@@ -1,0 +1,37 @@
+# Archivos de credenciales sensibles
+src/main/resources/credentials/credentials.json
+target/classes/credentials/credentials.json
+tokens/
+
+# Archivos compilados
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Maven
+.mvn/wrapper/maven-wrapper.properties
+.mvn/wrapper/maven-wrapper.jar

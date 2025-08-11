@@ -14,8 +14,11 @@ import java.util.List;
 /**
  * Controller for accessing Google Sheets data.
  */
+import org.springframework.web.bind.annotation.CrossOrigin;
+
 @RestController
 @RequestMapping("/api/sheets")
+@CrossOrigin
 public class GoogleSheetsController {
 
     private final GoogleSheetsService googleSheetsService;

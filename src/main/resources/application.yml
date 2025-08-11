@@ -33,7 +33,7 @@ google-drive:
 # Configuración para la integración con Google Sheets
 google:
   sheets:
-    id: 1desPjj-ww0JfbixweTxSL9QL0B8QO2ZZTETcPns4h04
+    id: 1p5CqNwDriiOOFWBxX9IvZzmHcNWBwCoYRWNhxM_XjKQ
 
 # Configuración para alertas (para fases futuras)
 alertas:
